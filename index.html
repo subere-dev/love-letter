@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>A letter for you</title>
+<meta name="claude:search" content="An animated love letter. Unlock the envelope with a code to read the letter and see a picture, then go back to watch flowers bloom.">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3d9df;--ink:#4a1f33;--env:#c8506b;--flap:#a93a55;--paper:#fffdf8}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#2a1420;--ink:#ffe3ea}}
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;background:var(--bg);color:var(--ink);font-family:Caveat,cursive;font-size:1.5rem;display:grid;place-items:center;padding:24px;overflow-x:hidden}
+[hidden]{display:none!important}
+#home{text-align:center;position:relative;z-index:1}
+#home{perspective:900px}
+#env{display:block;width:min(320px,80vw);aspect-ratio:3/2;margin:110px auto 40px;position:relative;background:var(--flap);border:0;border-radius:8px;cursor:pointer;transform-style:preserve-3d;touch-action:none;transform:rotateX(var(--rx,12deg)) rotateY(var(--ry,-18deg));transition:transform .2s;box-shadow:0 30px 40px #0004;animation:float 3s ease-in-out infinite alternate}
+@keyframes float{to{translate:0 -14px}}
+#note{position:absolute;inset:8% 7%;background:var(--paper);color:#c8506b;display:grid;place-items:center;font-size:2rem;transform:translateZ(6px);transition:transform .8s .7s}
+.open #note{transform:translate3d(0,-65%,8px)}
+figure,article{transform:perspective(800px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .2s}
+#flap,#env::after{content:"";position:absolute;inset:0}
+#env::after{background:var(--env);clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%);transform:translateZ(14px)}
+#flap{background:var(--flap);clip-path:polygon(0 0,100% 0,50% 58%);transform-origin:top;transform:translateZ(16px);transition:transform .7s}
+#seal{position:absolute;left:50%;top:55%;translate:-50% -50%;font-size:2.6rem;color:#fff;transform:translateZ(30px);text-shadow:0 4px 6px #0006;transition:opacity .3s}
+.open #flap{transform:translateZ(1px) rotateX(180deg)}
+.open #seal{opacity:0}
+#env,#env::after,#flap{--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .3 0 0 0 0 .2 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+#env{background:var(--grain),linear-gradient(#d9879c,#eda6b8);border-radius:3px}
+#env::after{opacity:1;background:var(--grain),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 200' preserveAspectRatio='none'%3E%3Cpath d='M0 0L150 110L0 200Z' fill='%23f7bccb'/%3E%3Cpath d='M300 0L150 110L300 200Z' fill='%23eea9bb'/%3E%3Cpath d='M0 200L135 101Q150 92 165 101L300 200Z' fill='%23fac9d5' stroke='%23d67f96'/%3E%3Cpath d='M0 0L150 110L300 0' fill='none' stroke='%23ffe8ee' stroke-width='2'/%3E%3C/svg%3E") center/100% 100%}
+#flap{background:var(--grain),linear-gradient(#efa5b8,#ffd3de 55%,#e492a7);clip-path:polygon(0 0,100% 0,56% 56%,52% 60%,50% 61%,48% 60%,44% 56%)}
+#seal{width:68px;height:68px;display:grid;place-items:center;font-size:2rem;border-radius:48% 52% 45% 55%/53% 47% 55% 45%;background:radial-gradient(circle at 35% 30%,#d94a55,#9c1c2c 55%,#6d0f1c);color:#e8707a;text-shadow:0 -2px 1px #4d0712,0 1px 1px #ffb0b8;box-shadow:0 4px 8px #0007,inset 0 0 0 7px #a8202f,inset 0 0 6px 9px #5c0a1699}
+#inside{width:min(440px,100%);animation:rise .8s both}
+@keyframes rise{from{opacity:0;transform:translateY(60px)}}
+article{background:var(--paper);color:#4a1f33;padding:28px 24px;border-radius:6px;line-height:1.35;box-shadow:0 8px 24px #0003}
+article p{margin-bottom:14px}
+figure{background:#fff;color:#4a1f33;padding:12px 12px 8px;margin:28px 8px;rotate:-2deg;text-align:center;box-shadow:0 8px 24px #0003}
+#frame{background:#eee3e6;overflow:hidden}
+#frame img{display:block;width:100%;height:auto}
+#back{display:block;margin:0 auto;font:inherit;background:var(--flap);color:#fff;border:0;border-radius:40px;padding:8px 28px;cursor:pointer}
+#bouquet{position:fixed;inset:0;z-index:5;display:grid;place-content:center;justify-items:center;background:radial-gradient(circle,#7a2f4be6,#1c0a14f2);color:#fff;cursor:pointer;perspective:900px;overflow:hidden}
+#bunch{width:min(360px,94vw,62vh);transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s;animation:pop .9s cubic-bezier(.2,1.4,.4,1) both;filter:drop-shadow(0 20px 25px #0008)}
+@keyframes pop{from{scale:.2;opacity:0}}
+#bouquet #bunch{animation:pop .9s cubic-bezier(.2,1.4,.4,1) both,sway 3.5s 1s ease-in-out infinite alternate;transform-origin:50% 85%}
+@keyframes sway{from{rotate:-2deg}to{rotate:2deg}}
+.bloom circle{animation:twinkle 1.6s ease-in-out infinite alternate}
+.bloom circle:nth-child(odd){animation-delay:.8s}
+@keyframes twinkle{to{opacity:.35}}
+.petal:nth-of-type(odd){background:#e8476f;animation-duration:8s}
+article p{animation:rise 1s both}
+article p:nth-child(2){animation-delay:.6s}
+article p:nth-child(3){animation-delay:1.4s}
+article p:nth-child(4){animation-delay:2.1s}
+.bloom{animation:bloom .9s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes bloom{from{transform:scale(0) rotate(-90deg)}}
+.petal{position:absolute;top:-20px;width:14px;height:18px;border-radius:80% 0;background:#ff9db5;animation:fall 6s linear infinite}
+@keyframes fall{to{translate:60px 105vh;rotate:1 1 1 720deg}}
+#row{display:flex;gap:12px;justify-content:center;margin-top:12px}
+#code{width:180px;min-width:0;height:60px;font:inherit;text-align:center;letter-spacing:.4em;color:#4a1f33;background:var(--paper);border:2px solid var(--flap);border-radius:40px}
+#go{height:60px;padding:0 30px;font:inherit;color:#fff;background:var(--flap);border:0;border-radius:40px;cursor:pointer}
+@media(prefers-reduced-motion:reduce){#env,#bouquet #bunch,.petal,.bloom circle,.shake{animation:none}.petal{display:none}}
+.shake{animation:shake .4s}
+@keyframes shake{25%{translate:-10px}75%{translate:10px}}
+</style>
+</head>
+<body>
+<main id="home">
+  <h1>Letter for you ❤</h1>
+  <button id="env" aria-label="Unlock the letter"><span id="note">♥</span><span id="flap"></span><span id="seal">♥</span></button>
+  <p id="hint" hidden>These for you je. Tap to read it again 🫶</p>
+  <div id="lock">
+    <p id="msg" role="status">Enter the secret code to unlock 🔒</p>
+    <div id="row">
+      <input id="code" type="password" inputmode="numeric" maxlength="4" placeholder="••••" aria-label="Secret code" autocomplete="off">
+      <button id="go">Unlock</button>
+    </div>
+  </div>
+</main>
+
+<section id="inside" hidden>
+  <article>
+    <p>My je,</p>
+    <p>Happy monthsary Je, Thank you for always being there for me. I'm sorry I can't give you flowers, but I promise I'll make it up to you (Babawi si rene). For now, I made you this letter.</p>
+    <p>I love you!</p>
+    <p>Yours always ja 💋</p>
+  </article>
+  <figure>
+    <div id="frame"><img src="us.jpeg" alt="Us"></div>
+    <figcaption>Us</figcaption>
+  </figure>
+  <button id="back">Close the letter</button>
+</section>
+
+<script>
+const $ = id => document.getElementById(id);
+function chime() {
+  try {
+    const ac = new AudioContext();
+    [523, 659, 784, 988, 880, 784, 1047].forEach((hz, i) => {
+      const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + i*.28;
+      o.frequency.value = hz;
+      g.gain.setValueAtTime(.12, t);
+      g.gain.exponentialRampToValueAtTime(.001, t + 1.2);
+      o.connect(g).connect(ac.destination);
+      o.start(t);
+      o.stop(t + 1.2);
+    });
+    setTimeout(() => ac.close(), 4000);
+  } catch {}
+}
+
+function bouquetSVG() {
+  const at = (x, y, d, inner) => `<g transform="translate(${x} ${y})"><g class="bloom" style="animation-delay:${d}s">${inner}</g></g>`;
+  const petal = s => `M0 0C${-s} ${-s*.2} ${-s*.9} ${-s*1.15} 0 ${-s}C${s*.9} ${-s*1.15} ${s} ${-s*.2} 0 0`;
+  const rose = (r, h) => '<g style="filter:drop-shadow(0 5px 4px #0007)">' + [0,1,2,3,4].map(k => [0,1,2,3,4].map(i => {
+    const p = r*(1-k*.18), turn = `rotate(${i*72+k*37})`;
+    return `<path d="${petal(p)}" transform="${turn}" fill="hsl(${h} 78% ${68-k*7}%)" stroke="hsl(${h} 65% ${44-k*5}%)"/><path d="M${-p*.55} ${-p*.75}Q0 ${-p*1.12} ${p*.55} ${-p*.75}" transform="${turn}" fill="none" stroke="hsl(${h} 100% ${88-k*6}%)" stroke-width="2" stroke-linecap="round"/>`;
+  }).join('')).join('')
+    + `<path d="M-7 1C-7-9 9-9 8 1S-4 9-3 1S5-4 3 2" fill="none" stroke="hsl(${h} 70% 25%)" stroke-width="2"/></g>`;
+  const daisy = Array.from({length:14}, (_, i) => `<ellipse cy="-14" rx="5" ry="14" fill="#fffaf0" stroke="#d9c9b0" transform="rotate(${i*360/14})"/>`).join('') + '<circle style="animation:none" r="8" fill="#f5b81f" stroke="#c98a0c" stroke-width="2"/>';
+  const tulip = c => `<path d="M-20-30Q-28 12 0 18Q28 12 20-30L9-16L0-38L-9-16Z" fill="${c}"/><path d="M-11-18Q-14 12 0 17Q14 12 11-18L0-32Z" fill="#fff3"/>`;
+  const spots = [[95,145],[180,80],[265,145],[125,215],[237,218],[180,155],[118,100],[245,98],[180,245]];
+  let s = '<svg id="bunch" viewBox="0 0 360 460">';
+  s += '<path d="M25 130L100 60L180 25L265 55L338 130L215 390L145 390Z" fill="#d8b98f"/>';
+  spots.forEach(([x,y]) => s += `<path d="M180 370Q${(x+180)/2} ${y+90} ${x} ${y}" stroke="#3f7a47" stroke-width="5" fill="none"/>`);
+  for (let i = 0; i < 14; i++) {
+    const a = -100 + i*15.4;
+    s += `<g transform="translate(180 250) rotate(${a})"><path d="${petal(i%2 ? 175 : 150)}" transform="scale(.28 1)" fill="${i%2 ? '#4f8a55' : '#76a874'}"/></g>`;
+  }
+  for (let i = 0; i < 70; i++) {
+    const a = i*2.4, d = 100 + (i*37)%55;
+    s += at(180+Math.cos(a)*d, 160+Math.sin(a)*d*.75, .3+(i%10)*.08, `<circle r="${3+i%3}" fill="#fffdf5"/>`);
+  }
+  [[120,55,348],[242,52,335],[52,150,5],[310,152,345]].forEach(([x,y,h], i) => s += `<path d="M180 370Q${x} 260 ${x} ${y}" stroke="#3f7a47" stroke-width="4" fill="none"/>` + at(x, y, .4+i*.15, rose(34, h)));
+  spots.forEach(([x,y], i) => s += at(x, y, .2+i*.12, rose(i === 5 ? 54 : 44, [345,5,335,18,350,348,28,330,355][i])));
+  [[178,38],[75,190],[292,195],[150,118],[215,125],[135,268],[228,265]].forEach(([x,y], i) => s += at(x, y, 1.2+i*.1, rose(22, [350,338,355,345,5,342,352][i])));
+  s += '<path d="M35 185Q110 290 180 265Q150 330 190 390L150 445Z" fill="#f4dfbd"/><path d="M325 185Q250 290 180 265Q215 340 170 390L210 445Z" fill="#ead0a6"/>';
+  s += '<g fill="#c8233f" stroke="#8f142b" stroke-width="2"><path d="M175 370L135 455L158 445L170 458L185 375Z M185 370L225 450L202 442L192 456L175 375Z"/><path d="M180 370C130 320 95 370 120 390S165 390 180 370C230 320 265 370 240 390S195 390 180 370Z"/><circle cx="180" cy="372" r="13"/></g>';
+  s += '<g transform="translate(235 385) rotate(14)"><path d="M-55-13L0 0" stroke="#8f142b" fill="none"/><path d="M0 0L14-16H78V16H14Z" fill="#fffaf0"/><text x="46" y="6" text-anchor="middle" font-size="19" fill="#8f142b" font-family="Caveat,cursive">For you</text></g>';
+  return s + '</svg>';
+}
+
+$('go').onclick = unlock;
+$('code').onkeydown = e => { if (e.key === 'Enter') unlock(); };
+
+addEventListener('pointermove', e => {
+  const s = document.documentElement.style;
+  const k = $('inside').hidden ? 40 : 10;
+  s.setProperty('--ry', (e.clientX / innerWidth - .5) * k + 'deg');
+  s.setProperty('--rx', (.5 - e.clientY / innerHeight) * k + 'deg');
+});
+
+let unlocked = false;
+try { unlocked = localStorage.getItem('letterUnlocked') === 'yes'; } catch {}
+if (unlocked) {
+  $('lock').hidden = true;
+  $('hint').hidden = false;
+}
+
+function openLetter() {
+  if ($('env').classList.contains('open')) return;
+  $('bouquet')?.remove();
+  $('env').classList.add('open');
+  setTimeout(() => { $('home').hidden = true; $('inside').hidden = false; scrollTo(0,0); }, 1900);
+}
+
+$('env').onclick = () => unlocked ? openLetter() : $('code').focus();
+
+function unlock() {
+  if ($('env').classList.contains('open')) return;
+  const c = $('code');
+  if (c.value !== '0214') {
+    $('msg').textContent = 'Not quite, try again je';
+    c.value = '';
+    c.classList.remove('shake');
+    void c.offsetWidth;
+    c.classList.add('shake');
+    return;
+  }
+  c.value = '';
+  c.blur();
+  unlocked = true;
+  try { localStorage.setItem('letterUnlocked', 'yes'); } catch {}
+  chime();
+  $('lock').hidden = true;
+  openLetter();
+}
+
+$('back').onclick = () => {
+  $('inside').hidden = true;
+  $('home').hidden = false;
+  $('env').classList.remove('open');
+  $('hint').hidden = false;
+  const b = document.createElement('div');
+  b.id = 'bouquet';
+  b.innerHTML = bouquetSVG() + '<p>For you je ♥ Tap to close</p>' + Array.from({length:14}, (_, i) => `<span class="petal" style="left:${i*7+2}%;animation-delay:${-i*1.3%6}s"></span>`).join('');
+  b.onclick = () => b.remove();
+  chime();
+  document.body.appendChild(b);
+};
+</script>
+</body>
+</html>
